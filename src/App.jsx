@@ -1,10 +1,13 @@
 import Inicio from './pages/Inicio.jsx';
 import JsBasico from './pages/JsBasico.jsx';
 import Eventos from './pages/Eventos.jsx';
+import Cartel from './pages/Cartel.jsx';
+import Agenda from './pages/Agenda.jsx';
+import DetalleGrupo from './pages/DetalleGrupo.jsx';
 
 // Un componente es una función que devuelve una descripción de la interfaz.
 // Su nombre empieza por mayúscula para que React lo reconozca como componente.
-function App() {
+function App({ datosPagina }) {
   // Leemos la ruta al cargar la aplicación. Los enlaces recargan el documento.
   let ruta = window.location.pathname;
   let pagina;
@@ -23,6 +26,15 @@ function App() {
       break;
     case '/eventos':
       pagina = <Eventos />;
+      break;
+    case '/cartel':
+      pagina = <Cartel grupos={datosPagina.grupos} />;
+      break;
+    case '/agenda':
+      pagina = <Agenda actuaciones={datosPagina.agenda.actuaciones} escenarios={datosPagina.agenda.escenarios} fechas={datosPagina.agenda.fechas} />;
+      break;
+    case '/detalle':
+      pagina = <DetalleGrupo grupo={datosPagina.grupo} />;
       break;
     default:
       // Si la ruta no está definida, mostramos Inicio y destacamos su enlace.
@@ -45,6 +57,8 @@ function App() {
           <a href="/" className={ruta === '/' ? 'activo' : ''}>Inicio</a>
           <a href="/js-basico" className={ruta === '/js-basico' ? 'activo' : ''}>JS Básico</a>
           <a href="/eventos" className={ruta === '/eventos' ? 'activo' : ''}>Eventos</a>
+          <a href="/cartel" className={ruta === '/cartel' ? 'activo' : ''}>Cartel</a>
+          <a href="/agenda" className={ruta === '/agenda' ? 'activo' : ''}>Agenda</a>
         </nav>
       </header>
 

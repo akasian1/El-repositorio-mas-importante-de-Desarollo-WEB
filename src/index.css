@@ -1,6 +1,5 @@
-
 :root {
-  
+
   --altura-cabecera: 76px;
   --altura-pie: 72px;
   font-family: system-ui, sans-serif;
@@ -19,13 +18,13 @@ body { margin: 0; }
 .festival {
   max-width: 1200px;
   margin: 0 auto;
-  
+
   padding: calc(var(--altura-cabecera) + 24px) 24px calc(var(--altura-pie) + 24px);
 }
 
 
 .barra-festival {
-  
+
   position: fixed;
   top: 0;
   left: 0;
@@ -68,11 +67,11 @@ code { background: #e7e9de; padding: 2px 5px; border-radius: 4px; overflow-wrap:
 .practica { background: #e4ecdf; border-left: 4px solid #287154; padding: 8px 20px; }
 
 
-a { color: #215b45; text-underline-offset: 3px; }
+a { color: #215b45; text-decoration: none; }
 a:focus-visible { outline: 3px solid #215b45; outline-offset: 4px; }
 
 footer {
-  
+
   position: fixed;
   bottom: 0;
   left: 0;
@@ -129,7 +128,68 @@ summary { cursor: pointer; }
 
 
 @media (max-width: 680px) {
-  :root { --altura-cabecera: 132px; }
-  .barra-festival { flex-wrap: wrap; gap: 8px 12px; }
-  .barra-festival nav { width: 100%; margin-left: 0; }
+  .barra-festival { position: sticky; height: auto; flex-wrap: wrap; gap: 8px 12px; }
+  .barra-festival nav { width: 100%; margin-left: 0; flex-wrap: wrap; }
+  .festival { padding-top: 16px; }
+}
+
+.lista-festival {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+}
+
+.lista-festival.rejilla-js > li { margin: 0; }
+
+.fila-grupo { display: grid; align-content: start; gap: 16px; }
+
+.datos-grupo, .fila-agenda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.imagen-grupo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.ficha-grupo .imagen-grupo { margin-bottom: 16px; }
+
+.fila-grupo span, .fila-agenda strong { font-size: 1.15rem; font-weight: 700; }
+.fila-agenda p { margin: 4px 0 0; color: #286044; }
+.fila-agenda button { width: auto; }
+.fila-agenda button[aria-pressed="true"] { background: #e4ecdf; color: #192c27; }
+
+.filtros-agenda {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.filtros-agenda label { font-weight: 700; }
+.filtros-agenda select { background: #fff; color: inherit; }
+.ficha-grupo { max-width: 720px; margin: 24px 0; overflow-wrap: anywhere; }
+.ficha-grupo > :first-child { margin-top: 0; }
+
+.enlace-festival {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #e4ecdf;
+  font-weight: 700;
+}
+
+.enlace-festival:hover { background: #d3e2cf; }
+
+.actuacion-favorita {
+  background-color: #fff3cd;
+  border-left: 4px solid #8a5a00;
 }
