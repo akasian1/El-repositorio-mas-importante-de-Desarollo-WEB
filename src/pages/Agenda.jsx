@@ -5,7 +5,12 @@ export default function Agenda({ actuaciones, fechas, escenarios }) {
     const [fecha, setFecha] = React.useState('');
     const [escenario, setEscenario] = React.useState('');
     const [orden, setOrden] = React.useState('asc');
+    const [grupo, setGrupo] = React.useState('');
     const [favoritas, setFavoritas] = React.useState([]);
+
+    function cambiarGrupo(evento){
+        setGrupo(evento.target.value);
+    }
 
     function cambiarFecha(evento) {
         setFecha(evento.target.value);
@@ -38,7 +43,7 @@ export default function Agenda({ actuaciones, fechas, escenarios }) {
         }
     }
 
-    const visibles = obtenerActuacionesVisibles(actuaciones, fecha, escenario, orden);
+    const visibles = obtenerActuacionesVisibles(actuaciones, fecha, escenario, orden, grupo);
     const filas = elementosUi.crearFilasActuaciones(visibles, favoritas, marcarFavorita);
 
     return (
@@ -60,12 +65,18 @@ export default function Agenda({ actuaciones, fechas, escenarios }) {
                     </select>
                 </label>
 
+                <label>Grupo
+                  <input type="text" name="grupo" value={grupo} onChange={cambiarGrupo} />
+                </label>
+
                 <label>Orden
                     <select value={orden} onChange={cambiarOrden}>
                         <option value="asc">De más temprana a más tardía</option>
                         <option value="desc">De más tardía a más temprana</option>
                     </select>
                 </label>
+
+
             </div>
 
             {filas.length === 0 ?
@@ -75,11 +86,12 @@ export default function Agenda({ actuaciones, fechas, escenarios }) {
     );
 }
 
-function obtenerActuacionesVisibles(actuaciones, fecha, escenario, orden) {
+function obtenerActuacionesVisibles(actuaciones, fecha, escenario, orden, grupo) {
     const visibles = [];
     for (const actuacion of actuaciones) {
         if (fecha !== '' && actuacion.fecha !== fecha) continue;
         if (escenario !== '' && actuacion.escenario !== escenario) continue;
+        if (!actuacion.grupo.trim().toLowerCase().includes(grupo.trim().toLowerCase())) continue;
         visibles.push(actuacion);
     }
 

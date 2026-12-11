@@ -12,7 +12,7 @@ import * as apiFestival from './utils/apiFestival.js';
 const root = createRoot(document.getElementById('root'));
 
 const datosPagina = {};
-if (window.location.pathname === '/cartel') {
+if (window.location.pathname === '/cartel' || window.location.pathname === '/') {
     datosPagina.grupos = await apiFestival.listarGrupos();
 }
 if (window.location.pathname === '/detalle') {
@@ -21,7 +21,7 @@ if (window.location.pathname === '/detalle') {
     datosPagina.grupo = null;
     if (id) datosPagina.grupo = await apiFestival.obtenerGrupo(id);
 }
-if (window.location.pathname === '/agenda') {
+if (window.location.pathname === '/agenda' || window.location.pathname === '/' || window.location.pathname === '/detalle' || window.location.pathname === '/escenarios') {
     datosPagina.agenda = await apiFestival.listarAgenda();
 }
 

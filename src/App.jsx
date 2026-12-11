@@ -4,6 +4,7 @@ import Eventos from './pages/Eventos.jsx';
 import Cartel from './pages/Cartel.jsx';
 import Agenda from './pages/Agenda.jsx';
 import DetalleGrupo from './pages/DetalleGrupo.jsx';
+import Escenarios from './pages/Escenarios.jsx';
 
 // Un componente es una función que devuelve una descripción de la interfaz.
 // Su nombre empieza por mayúscula para que React lo reconozca como componente.
@@ -19,7 +20,7 @@ function App({ datosPagina }) {
   // 3. Añade su enlace al menú y compara ruta para aplicar la clase activo.
   switch (ruta) {
     case '/':
-      pagina = <Inicio />;
+      pagina = <Inicio grupos={datosPagina.grupos} actuaciones={datosPagina.agenda.actuaciones} escenarios={datosPagina.agenda.escenarios} fechas={datosPagina.agenda.fechas} />;
       break;
     case '/js-basico':
       pagina = <JsBasico />;
@@ -34,12 +35,15 @@ function App({ datosPagina }) {
       pagina = <Agenda actuaciones={datosPagina.agenda.actuaciones} escenarios={datosPagina.agenda.escenarios} fechas={datosPagina.agenda.fechas} />;
       break;
     case '/detalle':
-      pagina = <DetalleGrupo grupo={datosPagina.grupo} />;
+      pagina = <DetalleGrupo grupo={datosPagina.grupo} actuaciones={datosPagina.agenda.actuaciones} />;
+      break;
+    case '/escenarios':
+      pagina = <Escenarios actuaciones={datosPagina.agenda.actuaciones} escenarios={datosPagina.agenda.escenarios} />;
       break;
     default:
       // Si la ruta no está definida, mostramos Inicio y destacamos su enlace.
       ruta = '/';
-      pagina = <Inicio />;
+      pagina = <Inicio grupos={datosPagina.grupos} actuaciones={datosPagina.agenda.actuaciones} escenarios={datosPagina.agenda.escenarios} fechas={datosPagina.agenda.fechas} />;
       break;
   }
   // JSX permite escribir marcado parecido a HTML dentro de JavaScript.
@@ -59,6 +63,7 @@ function App({ datosPagina }) {
           <a href="/eventos" className={ruta === '/eventos' ? 'activo' : ''}>Eventos</a>
           <a href="/cartel" className={ruta === '/cartel' ? 'activo' : ''}>Cartel</a>
           <a href="/agenda" className={ruta === '/agenda' ? 'activo' : ''}>Agenda</a>
+          <a href="/escenarios" className={ruta === '/escenarios' ? 'activo' : ''}>Escenarios</a>
         </nav>
       </header>
 
